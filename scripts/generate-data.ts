@@ -474,9 +474,12 @@ let attachSeq = 0;
 function randomAttachment() {
   attachSeq++;
   const image = chance(0.5);
+  // Types the demo can actually synthesize bytes for. A fixture that declares
+  // image/png and then serves something else is a small lie that shows up as a
+  // broken image in the one screenshot people look at.
   return image
-    ? { id: `att-${attachSeq}`, filename: `screenshot-${attachSeq}.png`, mime_type: "image/png", size: int(48, 900) * 1024 }
-    : { id: `att-${attachSeq}`, filename: pick(["error-log.txt", "approval.pdf", "sample-export.csv", "steps-to-reproduce.txt"]), mime_type: pick(["text/plain", "application/pdf", "text/csv"]), size: int(2, 400) * 1024 };
+    ? { id: `att-${attachSeq}`, filename: `screenshot-${attachSeq}.svg`, mime_type: "image/svg+xml", size: int(48, 900) * 1024 }
+    : { id: `att-${attachSeq}`, filename: pick(["error-log.txt", "approval-note.txt", "sample-export.csv", "steps-to-reproduce.txt"]), mime_type: pick(["text/plain", "text/plain", "text/csv"]), size: int(2, 400) * 1024 };
 }
 
 /* -------------------------------------------------------------- assembly */
@@ -530,7 +533,7 @@ tickets[2].comments = COMMENT_BODIES.slice(0, 7).map((body, i) => ({
 }));
 // 4. one image attachment and one download-only attachment on the same ticket
 tickets[3].attachments = [
-  { id: "att-img-1", filename: "error-screen.png", mime_type: "image/png", size: 184_320 },
+  { id: "att-img-1", filename: "error-screen.svg", mime_type: "image/svg+xml", size: 184_320 },
   { id: "att-doc-1", filename: "browser-console.txt", mime_type: "text/plain", size: 4_096 },
 ];
 // 5. completed same day

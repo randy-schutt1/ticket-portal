@@ -37,7 +37,7 @@
       "attachments": [
         {
           "id": "att-14",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 278528
         }
@@ -188,8 +188,8 @@
       "attachments": [
         {
           "id": "att-7",
-          "filename": "screenshot-7.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-7.svg",
+          "mime_type": "image/svg+xml",
           "size": 770048
         }
       ]
@@ -514,8 +514,8 @@
       "attachments": [
         {
           "id": "att-16",
-          "filename": "approval.pdf",
-          "mime_type": "application/pdf",
+          "filename": "approval-note.txt",
+          "mime_type": "text/plain",
           "size": 275456
         }
       ]
@@ -675,8 +675,8 @@
       "attachments": [
         {
           "id": "att-17",
-          "filename": "screenshot-17.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-17.svg",
+          "mime_type": "image/svg+xml",
           "size": 442368
         }
       ]
@@ -787,8 +787,8 @@
       "attachments": [
         {
           "id": "att-img-1",
-          "filename": "error-screen.png",
-          "mime_type": "image/png",
+          "filename": "error-screen.svg",
+          "mime_type": "image/svg+xml",
           "size": 184320
         },
         {
@@ -935,8 +935,8 @@
       "attachments": [
         {
           "id": "att-26",
-          "filename": "screenshot-26.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-26.svg",
+          "mime_type": "image/svg+xml",
           "size": 212992
         }
       ]
@@ -1253,8 +1253,8 @@
       "attachments": [
         {
           "id": "att-18",
-          "filename": "screenshot-18.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-18.svg",
+          "mime_type": "image/svg+xml",
           "size": 488448
         }
       ]
@@ -1703,7 +1703,7 @@
         {
           "id": "att-15",
           "filename": "error-log.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 174080
         }
       ]
@@ -1804,7 +1804,7 @@
       "attachments": [
         {
           "id": "att-24",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 47104
         }
@@ -2139,8 +2139,8 @@
       "attachments": [
         {
           "id": "att-12",
-          "filename": "screenshot-12.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-12.svg",
+          "mime_type": "image/svg+xml",
           "size": 262144
         }
       ]
@@ -2266,7 +2266,7 @@
         {
           "id": "att-4",
           "filename": "error-log.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 23552
         }
       ]
@@ -2341,8 +2341,8 @@
       "attachments": [
         {
           "id": "att-21",
-          "filename": "screenshot-21.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-21.svg",
+          "mime_type": "image/svg+xml",
           "size": 568320
         }
       ]
@@ -3352,8 +3352,8 @@
       "attachments": [
         {
           "id": "att-13",
-          "filename": "screenshot-13.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-13.svg",
+          "mime_type": "image/svg+xml",
           "size": 414720
         }
       ]
@@ -3414,7 +3414,7 @@
       "attachments": [
         {
           "id": "att-23",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/plain",
           "size": 136192
         }
@@ -3637,8 +3637,8 @@
       "attachments": [
         {
           "id": "att-31",
-          "filename": "screenshot-31.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-31.svg",
+          "mime_type": "image/svg+xml",
           "size": 265216
         }
       ],
@@ -4480,7 +4480,7 @@
       "attachments": [
         {
           "id": "att-6",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/plain",
           "size": 241664
         }
@@ -4597,7 +4597,7 @@
         {
           "id": "att-64",
           "filename": "sample-export.csv",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 308224
         }
       ]
@@ -4843,8 +4843,8 @@
       "attachments": [
         {
           "id": "att-32",
-          "filename": "screenshot-32.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-32.svg",
+          "mime_type": "image/svg+xml",
           "size": 401408
         }
       ],
@@ -5187,8 +5187,8 @@
       "attachments": [
         {
           "id": "att-10",
-          "filename": "screenshot-10.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-10.svg",
+          "mime_type": "image/svg+xml",
           "size": 61440
         }
       ]
@@ -5309,8 +5309,8 @@
       "attachments": [
         {
           "id": "att-20",
-          "filename": "screenshot-20.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-20.svg",
+          "mime_type": "image/svg+xml",
           "size": 267264
         }
       ]
@@ -5411,7 +5411,7 @@
       "attachments": [
         {
           "id": "att-76",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/plain",
           "size": 116736
         }
@@ -5518,8 +5518,8 @@
       "attachments": [
         {
           "id": "att-53",
-          "filename": "screenshot-53.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-53.svg",
+          "mime_type": "image/svg+xml",
           "size": 491520
         }
       ]
@@ -5685,7 +5685,7 @@
       "attachments": [
         {
           "id": "att-44",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 300032
         }
@@ -6327,7 +6327,7 @@
       "attachments": [
         {
           "id": "att-37",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/plain",
           "size": 347136
         }
@@ -6992,7 +6992,7 @@
         {
           "id": "att-73",
           "filename": "error-log.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 347136
         }
       ]
@@ -7103,7 +7103,7 @@
       "attachments": [
         {
           "id": "att-25",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 152576
         }
@@ -7285,8 +7285,8 @@
       "attachments": [
         {
           "id": "att-27",
-          "filename": "screenshot-27.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-27.svg",
+          "mime_type": "image/svg+xml",
           "size": 102400
         }
       ]
@@ -7585,8 +7585,8 @@
       "attachments": [
         {
           "id": "att-39",
-          "filename": "screenshot-39.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-39.svg",
+          "mime_type": "image/svg+xml",
           "size": 454656
         }
       ],
@@ -7893,8 +7893,8 @@
       "attachments": [
         {
           "id": "att-52",
-          "filename": "screenshot-52.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-52.svg",
+          "mime_type": "image/svg+xml",
           "size": 666624
         }
       ]
@@ -8034,8 +8034,8 @@
       "attachments": [
         {
           "id": "att-30",
-          "filename": "screenshot-30.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-30.svg",
+          "mime_type": "image/svg+xml",
           "size": 390144
         }
       ],
@@ -8143,8 +8143,8 @@
       "attachments": [
         {
           "id": "att-34",
-          "filename": "screenshot-34.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-34.svg",
+          "mime_type": "image/svg+xml",
           "size": 693248
         }
       ],
@@ -8392,7 +8392,7 @@
         {
           "id": "att-74",
           "filename": "steps-to-reproduce.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 346112
         }
       ]
@@ -9294,7 +9294,7 @@
         {
           "id": "att-72",
           "filename": "steps-to-reproduce.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 328704
         }
       ]
@@ -9477,8 +9477,8 @@
       "attachments": [
         {
           "id": "att-50",
-          "filename": "screenshot-50.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-50.svg",
+          "mime_type": "image/svg+xml",
           "size": 429056
         }
       ]
@@ -9768,8 +9768,8 @@
       "attachments": [
         {
           "id": "att-70",
-          "filename": "screenshot-70.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-70.svg",
+          "mime_type": "image/svg+xml",
           "size": 778240
         }
       ]
@@ -9876,7 +9876,7 @@
         {
           "id": "att-29",
           "filename": "error-log.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 353280
         }
       ],
@@ -10076,8 +10076,8 @@
       "attachments": [
         {
           "id": "att-35",
-          "filename": "screenshot-35.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-35.svg",
+          "mime_type": "image/svg+xml",
           "size": 721920
         }
       ],
@@ -10336,7 +10336,7 @@
       "attachments": [
         {
           "id": "att-75",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 293888
         }
@@ -11322,8 +11322,8 @@
       "attachments": [
         {
           "id": "att-56",
-          "filename": "screenshot-56.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-56.svg",
+          "mime_type": "image/svg+xml",
           "size": 627712
         }
       ]
@@ -11530,7 +11530,7 @@
         {
           "id": "att-36",
           "filename": "sample-export.csv",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 365568
         }
       ],
@@ -11842,7 +11842,7 @@
         {
           "id": "att-61",
           "filename": "sample-export.csv",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 309248
         }
       ]
@@ -12107,7 +12107,7 @@
       "attachments": [
         {
           "id": "att-49",
-          "filename": "approval.pdf",
+          "filename": "approval-note.txt",
           "mime_type": "text/csv",
           "size": 231424
         }
@@ -12174,8 +12174,8 @@
       "attachments": [
         {
           "id": "att-45",
-          "filename": "screenshot-45.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-45.svg",
+          "mime_type": "image/svg+xml",
           "size": 96256
         }
       ]
@@ -12520,7 +12520,7 @@
         {
           "id": "att-69",
           "filename": "error-log.txt",
-          "mime_type": "application/pdf",
+          "mime_type": "text/plain",
           "size": 162816
         }
       ]
@@ -13023,8 +13023,8 @@
       "attachments": [
         {
           "id": "att-62",
-          "filename": "screenshot-62.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-62.svg",
+          "mime_type": "image/svg+xml",
           "size": 571392
         }
       ]
@@ -13904,8 +13904,8 @@
       "attachments": [
         {
           "id": "att-67",
-          "filename": "screenshot-67.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-67.svg",
+          "mime_type": "image/svg+xml",
           "size": 256000
         }
       ]
@@ -14156,8 +14156,8 @@
       "attachments": [
         {
           "id": "att-68",
-          "filename": "screenshot-68.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-68.svg",
+          "mime_type": "image/svg+xml",
           "size": 277504
         }
       ]
@@ -14697,8 +14697,8 @@
       "attachments": [
         {
           "id": "att-55",
-          "filename": "screenshot-55.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-55.svg",
+          "mime_type": "image/svg+xml",
           "size": 305152
         }
       ]
@@ -14972,8 +14972,8 @@
       "attachments": [
         {
           "id": "att-42",
-          "filename": "screenshot-42.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-42.svg",
+          "mime_type": "image/svg+xml",
           "size": 759808
         }
       ]
@@ -15956,8 +15956,8 @@
       "attachments": [
         {
           "id": "att-66",
-          "filename": "screenshot-66.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-66.svg",
+          "mime_type": "image/svg+xml",
           "size": 263168
         }
       ]
@@ -16195,8 +16195,8 @@
       "attachments": [
         {
           "id": "att-48",
-          "filename": "screenshot-48.png",
-          "mime_type": "image/png",
+          "filename": "screenshot-48.svg",
+          "mime_type": "image/svg+xml",
           "size": 226304
         }
       ]
