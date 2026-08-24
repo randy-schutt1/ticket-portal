@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { Persona } from "@/domain/personas";
 import type { Person } from "@/domain/types";
@@ -10,6 +10,11 @@ export default function PersonaPicker({
   personas: (Persona & { person: Person | null })[];
 }) {
   const router = useRouter();
+  const params = useSearchParams();
+  // Only ever an in-app path. An open redirect would be an odd thing to ship
+  // on a page whose whole point is that it isn't authentication.
+  const raw = params.get("next") ?? "";
+  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +31,7 @@ export default function PersonaPicker({
       setBusy(null);
       return;
     }
-    router.push("/my-requests");
+    router.push(next);
     router.refresh();
   }
 

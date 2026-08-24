@@ -10,10 +10,14 @@ import { NextResponse, type NextRequest } from "next/server";
  * Every actual permission check lives next to the data, in requireTeam /
  * requireAdmin (pages) and apiTeam / apiAdmin (routes).
  */
+// "/" is public: the front door has to open before anyone is asked who they
+// are. Everything behind a door still requires a session.
 const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/config/branding", "/api-reference"];
+const PUBLIC_EXACT = ["/"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (PUBLIC_EXACT.includes(pathname)) return NextResponse.next();
   if (PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next();
   }
@@ -24,7 +28,9 @@ export function proxy(request: NextRequest) {
   }
   const url = request.nextUrl.clone();
   url.pathname = "/login";
-  url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname)}`;
+  // Carry the destination so signing in returns you to the door you opened,
+  // not to a default page you didn't ask for.
+  url.search = `?next=${encodeURIComponent(pathname)}`;
   return NextResponse.redirect(url);
 }
 

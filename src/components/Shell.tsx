@@ -21,13 +21,13 @@ export default function Shell({ user, children }: { user: SessionUser; children:
       </p>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/my-requests" className="wordmark">
+          <Link href="/" className="wordmark">
             {title.slice(0, -1)}
             <span>{title.slice(-1)}</span>
           </Link>
           <nav className="topnav" aria-label="Main">
             <Link href="/submit">Submit a request</Link>
-            <Link href="/my-requests">My requests</Link>
+            <Link href="/my-requests">Find my request</Link>
             {canSeeQueue(user.role) && <Link href="/dashboard">All requests</Link>}
             {canSeeQueue(user.role) && <Link href="/analytics">Analytics</Link>}
             {canAdmin(user.role) && <Link href="/admin">Admin</Link>}

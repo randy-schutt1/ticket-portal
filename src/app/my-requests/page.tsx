@@ -3,6 +3,7 @@ import Shell from "@/components/Shell";
 import { StatusBadge, PriorityTag, OverdueTag } from "@/components/Badges";
 import { requireUser } from "@/lib/session";
 import { getTickets } from "@/adapters/tracker";
+import FindByNumber from "./FindByNumber";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +36,10 @@ export default async function MyRequests({
 
       <header className="page-head">
         <div>
-          <p className="eyebrow">Your requests</p>
-          <h1>What have I asked for?</h1>
+          <p className="eyebrow">
+            <Link href="/">Home</Link> / Find my request
+          </p>
+          <h1>Where is my request?</h1>
           <p>
             {open.length === 0
               ? "Nothing of yours is currently open."
@@ -45,6 +48,8 @@ export default async function MyRequests({
         </div>
         <Link href="/submit" className="btn btn-primary">Submit a request</Link>
       </header>
+
+      <FindByNumber known={tickets.map((t) => t.key)} />
 
       {tickets.length === 0 ? (
         <div className="state">

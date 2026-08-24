@@ -521,3 +521,50 @@ details.multi[open] > .multi-panel {
   border-radius: var(--radius); box-shadow: var(--shadow-lift);
 }
 .multi-panel label { display: flex; gap: 8px; align-items: center; padding: 4px 2px; font-size: 0.85rem; }
+
+/* =====================================================================
+   THE FRONT DOOR — three options, nothing competing with them.
+   ===================================================================== */
+
+.door-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 18px;
+}
+
+.door {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 24px 22px 20px;
+  text-decoration: none; color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1), border-top-color 140ms ease;
+  overflow: hidden;
+}
+.door:hover { transform: translateY(-3px); border-top-color: var(--accent); }
+.door:active { transform: translateY(-1px); }
+
+/* The big signage numeral, bled into the corner like a platform number. */
+.door-n {
+  position: absolute; top: -14px; right: 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: 5.4rem;
+  letter-spacing: -0.05em; line-height: 1;
+  color: var(--ink); opacity: 0.055; pointer-events: none;
+}
+.door h2 { font-size: 1.32rem; margin-bottom: 9px; }
+.door-blurb { margin: 0 0 18px; color: var(--ink-2); font-size: 0.93rem; flex: 1; }
+.door-cta {
+  font-family: var(--font-display); font-size: 0.74rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
+}
+.door:hover .door-cta span { display: inline-block; transform: translateX(3px); transition: transform 140ms ease; }
+.door-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+
+/* Not disabled — a locked door still opens, it just tells you first who it is
+   for. A dead card that swallows the click is worse than an honest one. */
+.door.is-locked { border-top-color: var(--rule-strong); }
+.door.is-locked .door-cta { color: var(--ink-3); }

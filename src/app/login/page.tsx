@@ -1,6 +1,8 @@
 import { PERSONAS } from "@/domain/personas";
 import { lookup } from "@/adapters/directory";
 import { getSetting } from "@/domain/settings";
+import { Suspense } from "react";
+import Link from "next/link";
 import PersonaPicker from "./PersonaPicker";
 import DirectoryTypeahead from "./DirectoryTypeahead";
 
@@ -16,7 +18,9 @@ export default async function LoginPage() {
       <main className="shell" style={{ maxWidth: 900 }}>
         <header className="page-head">
           <div>
-            <p className="eyebrow">{branding.portal_title}</p>
+            <p className="eyebrow">
+              <Link href="/">{branding.portal_title}</Link> / Sign in
+            </p>
             <h1>{branding.tagline}</h1>
             <p>
               An IT request portal built as a friendly front door to a developer ticket
@@ -35,7 +39,9 @@ export default async function LoginPage() {
           strip client-supplied copies of that header.
         </div>
 
-        <PersonaPicker personas={personas} />
+        <Suspense fallback={<p className="muted small">Loading personas…</p>}>
+          <PersonaPicker personas={personas} />
+        </Suspense>
 
         <section className="card" style={{ marginTop: 26 }}>
           <div className="card-head">
