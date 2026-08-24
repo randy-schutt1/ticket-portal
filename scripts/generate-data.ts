@@ -22,8 +22,6 @@ import path from "node:path";
 import {
   DEFAULT_APPLICATIONS,
   DEFAULT_COMPONENTS,
-  DEFAULT_TEAMS,
-  DEFAULT_REQUEST_TYPES,
   DEFAULT_PROGRAMS,
   DEFAULT_BUSINESS_CASE_TYPES,
   DEFAULT_SLA_HOURS,
@@ -452,14 +450,42 @@ function buildComments(label: string, submitter: string, assignee: string | null
   return out;
 }
 
-/** History carries raw transitions; the status layer adds the plain-language
- *  label at read time so the timeline never re-runs the map client-side. */
+/**
+ * History carries raw transitions; the status layer adds the plain-language
+ * label at read time so the timeline never re-runs the map client-side.
+ *
+ * The path is built from where the status actually sits on the pipeline, which
+ * matters most for held tickets: a ticket that reached In Progress and then got
+ * Blocked must show that it got there. Emitting Open → Blocked would make the
+ * detail page draw the hold marker back at Submitted, telling the requester the
+ * work they watched start had been undone.
+ */
+const SUPPORT_CHAIN = ["Open", "In Review", "In Progress", "Done"];
+const PROJECT_CHAIN = [
+  "Funnel", "Backlog", "Analyzing", "Validating on Staging", "Releasing", "In Progress", "Done",
+];
+const SUPPORT_STEP_OF: Record<string, number> = {
+  Open: 0, "To Do": 0, Backlog: 0,
+  "In Review": 1, "Code Review": 1, UAT: 1,
+  "In Progress": 2, Implementing: 2,
+  Done: 3, Closed: 3, Resolved: 3, Production: 3,
+};
+const PROJECT_STEP_OF: Record<string, number> = {
+  Funnel: 0, Backlog: 1, Analyzing: 2, "Validating on Staging": 3,
+  Releasing: 4, "In Progress": 5, Implementing: 5, Done: 6,
+};
+
 function buildHistory(created: string, status: string, resolved: string | null, isProject: boolean) {
-  const chain = isProject
-    ? ["Funnel", "Backlog", "Analyzing", "Validating on Staging", "Releasing", "In Progress", "Done"]
-    : ["Open", "In Review", "In Progress", "Done"];
-  const target = chain.indexOf(status);
-  const path = target >= 0 ? chain.slice(0, target + 1) : [chain[0], status];
+  const chain = isProject ? PROJECT_CHAIN : SUPPORT_CHAIN;
+  const stepOf = isProject ? PROJECT_STEP_OF : SUPPORT_STEP_OF;
+  const step = stepOf[status];
+
+  const path =
+    step === undefined
+      ? // A hold status has no step of its own, so it paused somewhere partway.
+        [...chain.slice(0, isProject ? int(2, 5) : int(1, 3)), status]
+      : [...chain.slice(0, step), status];
+
   const end = resolved ?? TODAY;
   const span = new Date(end).getTime() - new Date(created).getTime();
   const out: { date: string; from_status: string | null; to_status: string }[] = [];

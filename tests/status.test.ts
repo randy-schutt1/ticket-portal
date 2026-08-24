@@ -115,3 +115,16 @@ describe("overdue is computed, not stored", () => {
     expect(isOverdue("Work Has Started", null, "2026-08-24")).toBe(false);
   });
 });
+
+describe("On Hold is drawn where progress actually stopped", () => {
+  it("uses the last non-hold status from history, not step 0", async () => {
+    const { holdStepIndex } = await import("@/domain/status");
+    // A ticket that reached In Progress and then got blocked belongs at
+    // "Work Has Started", not back at "Submitted".
+    expect(holdStepIndex(["Open", "In Review", "In Progress", "Blocked"], false, cfg)).toBe(2);
+    // Born on hold: there is nothing earlier to find, so 0 is honest.
+    expect(holdStepIndex(["Blocked"], false, cfg)).toBe(0);
+    // Project board: Hold pins to Project Approved when that is where it paused.
+    expect(holdStepIndex(["Funnel", "Backlog", "Releasing", "Deploying to Production"], true, cfg)).toBe(4);
+  });
+});

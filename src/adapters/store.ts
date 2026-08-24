@@ -154,7 +154,12 @@ export function appendClaim(key: string, entry: ClaimLogEntry) {
 export function readClaimLog(key: string): ClaimLogEntry[] {
   return tables()
     .claim_log.filter((c) => c.key === key)
-    .map(({ id: _id, key: _key, ...rest }) => rest);
+    .map((row) => {
+      const { id, key: rowKey, ...rest } = row;
+      void id;
+      void rowKey;
+      return rest;
+    });
 }
 
 /* ---------------------------------------------------------------- sessions */

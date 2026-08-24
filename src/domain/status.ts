@@ -118,6 +118,30 @@ export function stepIndex(label: string, isProject: boolean, cfg: StatusConfig):
   return isProject ? projectStepIndex(label, cfg) : supportStepIndex(label, cfg);
 }
 
+/**
+ * Where to draw the marker for a ticket that is On Hold.
+ *
+ * On Hold is not a step, so `stepIndex` would fall back to 0 — and drawing a
+ * held ticket back at "Submitted" tells the requester something false: that
+ * the work they watched start has been undone. What actually happened is that
+ * progress paused wherever it had reached.
+ *
+ * So walk the raw history backwards to the last status that WASN'T a hold and
+ * use its position. If a ticket was born on hold there is nothing to find, and
+ * step 0 is then the honest answer.
+ */
+export function holdStepIndex(
+  rawHistory: string[],
+  isProject: boolean,
+  cfg: StatusConfig,
+): number {
+  for (let i = rawHistory.length - 1; i >= 0; i--) {
+    const { label } = translate(rawHistory[i], isProject, cfg);
+    if (!isHoldLabel(label)) return stepIndex(label, isProject, cfg);
+  }
+  return 0;
+}
+
 export function stepsFor(isProject: boolean, cfg: StatusConfig): string[] {
   return isProject ? cfg.projectPipelineSteps : cfg.pipelineSteps;
 }

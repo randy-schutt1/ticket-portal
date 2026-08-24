@@ -24,6 +24,8 @@ import {
   loadStatusConfig,
   translate,
   stepIndex,
+  holdStepIndex,
+  isHoldLabel,
   isOverdue,
   type StatusConfig,
 } from "@/domain/status";
@@ -122,7 +124,9 @@ function toDetail(t: RawTicket, cfg: StatusConfig): TicketDetail {
       // precomputed so the template never sniffs MIME strings in JavaScript
       is_image: IMAGE_TYPES.test(a.mime_type),
     })),
-    pipeline_step: stepIndex(summary.status_label, t.is_project, cfg),
+    pipeline_step: isHoldLabel(summary.status_label)
+      ? holdStepIndex(t.history.map((h) => h.to_status), t.is_project, cfg)
+      : stepIndex(summary.status_label, t.is_project, cfg),
     project_fields: t.project_fields,
   };
 }
