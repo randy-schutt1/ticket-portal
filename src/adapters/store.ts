@@ -40,7 +40,6 @@ type Tables = {
   users: Map<string, Person>;
   settings: Map<string, SettingRow>;
   claim_log: (ClaimLogEntry & { id: number; key: string })[];
-  sessions: Map<string, { persona_id: string; created_at: string }>;
 };
 
 /**
@@ -56,7 +55,6 @@ function fresh(): Tables {
     users: new Map(),
     settings: new Map(),
     claim_log: [],
-    sessions: new Map(),
   };
   // Seed settings once. After this, code never reads the defaults again.
   for (const [key, value] of Object.entries(SETTINGS_SEED)) {
@@ -160,22 +158,6 @@ export function readClaimLog(key: string): ClaimLogEntry[] {
       void rowKey;
       return rest;
     });
-}
-
-/* ---------------------------------------------------------------- sessions */
-
-/** Sessions live in the store, not in a module variable, so a restart in dev
- *  doesn't sign everyone out mid-demo. */
-export function createSession(id: string, personaId: string) {
-  tables().sessions.set(id, { persona_id: personaId, created_at: new Date().toISOString() });
-}
-
-export function readSession(id: string): string | undefined {
-  return tables().sessions.get(id)?.persona_id;
-}
-
-export function destroySession(id: string) {
-  tables().sessions.delete(id);
 }
 
 /** Test helper — drop everything and re-seed. Not exported to any route. */

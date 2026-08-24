@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PORT="${PORT:-3021}"
+PORT="${PORT:-3034}"
 
 if [ ! -d node_modules ]; then
   echo "Installing dependencies…"

@@ -1,25 +1,37 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { createSession, destroySession, readSession, patchUser } from "@/adapters/store";
+import { patchUser } from "@/adapters/store";
 import { lookup } from "@/adapters/directory";
 import { personaFor, canSeeQueue, canAdmin, type Persona } from "@/domain/personas";
 import type { Person } from "@/domain/types";
 
-/** Not employer-prefixed, and not guessable enough to matter either way — the
- *  session holds a persona choice, not an identity claim. */
-export const SESSION_COOKIE = "portal_session";
+/**
+ * Not employer-prefixed, and the value is the persona id in the clear.
+ *
+ * That is deliberate and safe HERE, and would not be anywhere else: the cookie
+ * carries a choice from a four-item menu on a public demo, not an identity
+ * claim. Nothing behind it is private and there is nothing to forge — any
+ * visitor can pick any persona from the sign-in page in one click.
+ *
+ * The alternative, a server-side session table keyed by a random id, is what
+ * this started as and it broke on deploy: serverless instances don't share
+ * memory, so signing in on one instance and loading the next page on another
+ * bounced the user back to the login screen. A stateless cookie removes the
+ * cross-instance dependency entirely. A real deployment would sign the cookie
+ * (or, per the README, take the identity from a trusted SSO header) — the
+ * point is that the storage decision follows from what the value is worth.
+ */
+export const SESSION_COOKIE = "portal_persona";
 
 export type SessionUser = Person & { role: Persona["role"]; persona: Persona };
 
 export async function signIn(personaId: string): Promise<boolean> {
   const persona = personaFor(personaId);
   if (!persona) return false;
-  const sid = `s-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
-  createSession(sid, personaId);
   patchUser(personaId, { last_login: new Date().toISOString() });
   const jar = await cookies();
-  jar.set(SESSION_COOKIE, sid, {
+  jar.set(SESSION_COOKIE, personaId, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
@@ -31,8 +43,6 @@ export async function signIn(personaId: string): Promise<boolean> {
 
 export async function signOut() {
   const jar = await cookies();
-  const sid = jar.get(SESSION_COOKIE)?.value;
-  if (sid) destroySession(sid);
   jar.delete(SESSION_COOKIE);
 }
 
@@ -40,9 +50,7 @@ export async function signOut() {
  *  rather than throwing so callers decide what an anonymous visitor gets. */
 export async function currentUser(): Promise<SessionUser | null> {
   const jar = await cookies();
-  const sid = jar.get(SESSION_COOKIE)?.value;
-  if (!sid) return null;
-  const personaId = readSession(sid);
+  const personaId = jar.get(SESSION_COOKIE)?.value;
   if (!personaId) return null;
   const persona = personaFor(personaId);
   const person = lookup(personaId);

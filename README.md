@@ -101,7 +101,17 @@ npm run check       # typecheck + lint + unit tests + dataset assertions
 ## Demo personas, not authentication
 
 Sign-in is a persona picker. One click becomes that person; an HTTPOnly cookie
-holds the choice.
+holds the persona id in the clear.
+
+That last detail is deliberate. This started as a server-side session table
+keyed by a random cookie id — the textbook shape — and it broke the moment it
+was deployed: serverless instances don't share memory, so signing in on one
+instance and loading the next page on another bounced the user straight back to
+the login screen. The fix isn't a session store, it's noticing what the value
+is actually worth. The cookie carries a choice from a four-item menu on a
+public demo. There is nothing private behind it and nothing to forge, because
+any visitor can pick any persona in one click. A real deployment would sign the
+cookie, or take the identity from a trusted SSO header as described below.
 
 **This is deliberate.** Hand-rolling a login form for a public demo
 demonstrates nothing and creates a security surface to own. The persona picker
@@ -294,8 +304,11 @@ Two consequences worth naming:
   placeholder bytes on read.
 - **A real permission model.** Three roles hardcoded to personas is enough to
   exercise the branches and not enough for a real deployment.
-- **Persistence.** The store is in-memory, so mutations live for the lifetime
-  of the server process and a serverless cold start re-seeds from the fixture.
+- **Persistence.** The store is in-memory, so mutations — new requests,
+  comments, claims, admin settings edits — live for the lifetime of the server
+  process, and a serverless cold start re-seeds from the fixture. Everything
+  still works; it just may not survive a few minutes of idleness on the hosted
+  demo.
   The interface is shaped like the SQL one it replaces, so swapping in SQLite
   or Postgres means replacing `adapters/store.ts` and nothing else.
 
