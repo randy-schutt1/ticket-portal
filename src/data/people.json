@@ -1,0 +1,141 @@
+{
+  "people": [
+    {
+      "id": "u-1041",
+      "display_name": "Dana Whitfield",
+      "email": "dana.whitfield@example.com",
+      "is_admin": true,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Customer Operations",
+      "created_at": "2025-04-26T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1048",
+      "display_name": "Marcus Ellery",
+      "email": "marcus.ellery@example.com",
+      "is_admin": true,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Digital Channels",
+      "created_at": "2025-05-03T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1055",
+      "display_name": "Priya Raghunathan",
+      "email": "priya.raghunathan@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Data Platform",
+      "created_at": "2025-08-12T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1062",
+      "display_name": "Tomas Beaulieu",
+      "email": "tomas.beaulieu@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Field Services",
+      "created_at": "2024-12-16T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1069",
+      "display_name": "Ingrid Sallow",
+      "email": "ingrid.sallow@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Billing & Revenue",
+      "created_at": "2025-07-28T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1076",
+      "display_name": "Kofi Mensah",
+      "email": "kofi.mensah@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Metering",
+      "created_at": "2026-01-17T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1083",
+      "display_name": "Renata Duclos",
+      "email": "renata.duclos@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Customer Operations",
+      "created_at": "2025-08-10T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1090",
+      "display_name": "Owen Harkness",
+      "email": "owen.harkness@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Digital Channels",
+      "created_at": "2024-09-12T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1097",
+      "display_name": "Amara Sisulu",
+      "email": "amara.sisulu@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": false,
+      "team": "Billing & Revenue",
+      "created_at": "2025-12-19T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1104",
+      "display_name": "Felix Nordmann",
+      "email": "felix.nordmann@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": false,
+      "team": "Field Services",
+      "created_at": "2024-05-26T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1111",
+      "display_name": "Joelle Marchetti",
+      "email": "joelle.marchetti@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": true,
+      "team": "Data Platform",
+      "created_at": "2025-04-22T12:00:00.000Z",
+      "last_login": null
+    },
+    {
+      "id": "u-1118",
+      "display_name": "Sunil Varma",
+      "email": "sunil.varma@example.com",
+      "is_admin": false,
+      "is_blocked": false,
+      "has_tracker_account": false,
+      "team": "Metering",
+      "created_at": "2024-10-15T12:00:00.000Z",
+      "last_login": null
+    }
+  ],
+  "fallback_reporter": {
+    "id": "svc-intake",
+    "display_name": "Portal Intake Service",
+    "email": "intake@example.com"
+  }
+}
